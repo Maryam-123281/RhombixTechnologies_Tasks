@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfare – Book flights and hotels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#search"><span class="dot"></span>Wayfare</a>
+    <nav>
+      <a href="#search">Flights &amp; Hotels</a>
+      <a href="#trips" id="navTrips" hidden>My trips</a>
+    </nav>
+    <div class="who">
+      <span id="hello" hidden></span>
+      <button class="ghost" id="loginBtn">Log in</button>
+      <button class="solid" id="signupBtn">Sign up</button>
+      <button class="ghost" id="logoutBtn" hidden>Log out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="viewSearch">
+  <div class="hero">
+    <svg class="deco" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="1020" cy="120" r="220" fill="#0f4a3a"/>
+      <circle cx="1100" cy="330" r="120" fill="#124f3e"/>
+      <circle cx="120" cy="360" r="140" fill="#0f4a3a"/>
+      <path d="M80 300 C 350 60, 700 360, 1120 90" fill="none" stroke="#3b8f78" stroke-width="2.5" stroke-dasharray="3 10" stroke-linecap="round"/>
+    </svg>
+    <div class="wrap heroText">
+      <h1>Find your next trip</h1>
+      <p>Compare flights and hotels, then book in one place.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form class="pass" id="searchForm" novalidate>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-mode="flights">Flights</button>
+        <button type="button" role="tab" aria-selected="false" data-mode="hotels">Hotels</button>
+      </div>
+
+      <div id="fFlights">
+        <div class="seg" role="group" aria-label="Flight type">
+          <button type="button" data-scope="national" aria-pressed="true">National</button>
+          <button type="button" data-scope="international" aria-pressed="false">International</button>
+        </div>
+        <div class="searchRow">
+          <div class="fields">
+            <label>From<select name="from" id="fromSel"></select></label>
+            <label><span id="toLabel">To</span><select name="to" id="toSel"></select></label>
+            <label id="cityRow" hidden>City<select name="toCity" id="toCitySel"></select></label>
+            <label>Departs<input name="date" type="date"></label>
+          </div>
+          <button class="solid big" type="submit">Search</button>
+        </div>
+      </div>
+
+      <div id="fHotels" hidden>
+        <div class="seg" role="group" aria-label="Hotel type">
+          <button type="button" data-tier="all" aria-pressed="true">All hotels</button>
+          <button type="button" data-tier="luxury" aria-pressed="false">Luxury</button>
+          <button type="button" data-tier="affordable" aria-pressed="false">Affordable</button>
+        </div>
+        <div class="searchRow">
+          <div class="fields">
+            <label>Destination<select name="city" id="hotelSel"></select></label>
+            <label>Check-in<input name="checkin" type="date"></label>
+            <label>Check-out<input name="checkout" type="date"></label>
+          </div>
+          <button class="solid big" type="submit">Search</button>
+        </div>
+      </div>
+    </form>
+    <p class="msg" id="searchMsg" role="alert"></p>
+    <div id="results" class="results"></div>
+
+    <div id="extras">
+      <h2>Popular routes</h2>
+      <div class="chips">
+        <button class="chip" data-scope="national" data-from="KHI" data-to="LHE"><b>Karachi</b> to <b>Lahore</b><span>Domestic</span></button>
+        <button class="chip" data-scope="national" data-from="ISB" data-to="KDU"><b>Islamabad</b> to <b>Skardu</b><span>Domestic</span></button>
+        <button class="chip" data-scope="international" data-from="LHE" data-country="United Arab Emirates" data-to="DXB"><b>Lahore</b> to <b>Dubai</b><span>International</span></button>
+        <button class="chip" data-scope="international" data-from="KHI" data-country="Saudi Arabia" data-to="JED"><b>Karachi</b> to <b>Jeddah</b><span>International</span></button>
+      </div>
+      <div class="perks">
+        <div><b>Cancel anytime</b><span>Manage and cancel bookings from My trips.</span></div>
+        <div><b>Honest prices</b><span>The price you see is checked again at payment.</span></div>
+        <div><b>Secure account</b><span>Passwords are encrypted and never stored in plain text.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="viewTrips" hidden>
+  <div class="wrap">
+    <h2 class="pageTitle">My trips</h2>
+    <div id="trips" class="results"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© Wayfare. Flights and hotels, simplified.</div></footer>
+
+<dialog id="authDlg">
+  <form id="authForm" novalidate>
+    <h3 id="authTitle">Log in</h3>
+    <label id="nameRow">Full name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password"></label>
+    <p class="msg" id="authMsg" role="alert"></p>
+    <div class="row"><button type="button" class="ghost" data-close>Cancel</button><button class="solid" id="authSubmit">Log in</button></div>
+    <p class="swap"><span id="swapText"></span> <a href="#" id="swapLink"></a></p>
+  </form>
+</dialog>
+
+<dialog id="payDlg">
+  <form id="payForm" novalidate>
+    <h3>Confirm and pay</h3>
+    <p id="payFor" class="sum"></p>
+    <label>Travelers<input name="guests" type="number" min="1" max="9" value="1"></label>
+    <label>Card number<input name="number" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number"></label>
+    <div class="two">
+      <label>Expiry<input name="expiry" placeholder="MM/YY" autocomplete="cc-exp"></label>
+      <label>Security code<input name="cvc" inputmode="numeric" placeholder="123" autocomplete="cc-csc"></label>
+    </div>
+    <p class="msg" id="payMsg" role="alert"></p>
+    <div class="row"><button type="button" class="ghost" data-close>Back</button><button class="solid" id="payBtn">Pay</button></div>
+  </form>
+</dialog>
+
+<dialog id="doneDlg">
+  <div class="done">
+    <h3>You're booked</h3>
+    <p>Confirmation <strong id="doneRef"></strong></p>
+    <button class="solid" data-close id="doneBtn">View my trips</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
